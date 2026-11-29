@@ -1,4 +1,4 @@
-from ingestion import read_csv,check_timestamp
+from ingestion import read_csv,check_timestamp, check_source_ip
 import unittest
 
 class TestOutPut(unittest.TestCase):
@@ -27,3 +27,22 @@ class TestOutPut(unittest.TestCase):
     "line_number": 3,
     "reason": "Timestamp is blank or missing or errored"
 }])
+
+    def test_ip_adress(self):
+        print("Testing Ip adress")
+        self.assertTrue(check_source_ip({"source_ip":"192.168.1.10"}))
+        self.assertTrue(check_source_ip({"source_ip":"2001:db8::1"}))
+        self.assertFalse(check_source_ip({"source_ip":"192.0.2.256"}))
+        print("Testing Ip adress done")
+
+    def test_read_another_another_csv_output(self):
+        print("Doing another another output")
+        good_rows, bad_rows = read_csv("examples/auth_source_ip_mixed.csv")
+        print(f"good rows: {good_rows}")
+        print(f"bad rows: {bad_rows}")
+        accepted_usernames = [row["username"] for row in good_rows]
+        self.assertEqual(accepted_usernames,["alice", "carol"])
+        self.assertEqual(bad_rows,[{
+            "line_number": 3,
+            "reason": "Source IP is invalid or missing"
+        }])
