@@ -1,6 +1,7 @@
 import csv
 import re
 import datetime
+import ipaddress
 
 
 def read_csv(path):
@@ -20,13 +21,13 @@ def read_csv(path):
 
         for line ,data in enumerate(reader,start=2):
             if not check_username(data):
-                bad_data.append({"line_number" : line,   "reason": "Username is blank or missing"})
+                bad_data.append({"line_number" : line, "reason": "Username is blank or missing"})
             elif not check_timestamp(data):
-                bad_data.append({"line_number" : line,   "reason": "Timestamp is blank or missing or errored"})
+                bad_data.append({"line_number" : line, "reason": "Timestamp is blank or missing or errored"})
+            elif not check_source_ip(data):
+                bad_data.append({"line_number" : line, "reason": "Source IP is invalid or missing"})
             else:
                 good_data.append(data)
-
-
 
         return good_data,bad_data
 
@@ -52,6 +53,18 @@ def check_timestamp(input):
             return False
     else:
         return False
+
+def check_source_ip(input):
+    ip_address = input.get("source_ip")
+    if ip_address is not None and ip_address.strip() != "":
+        try:
+            ipaddress.ip_address(ip_address)
+            return True
+        except ValueError:
+            return False
+    else:
+        return False
+
 
 
 if __name__ == "__main__":
