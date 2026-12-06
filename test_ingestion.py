@@ -1,4 +1,4 @@
-from ingestion import read_csv,check_timestamp, check_source_ip
+from ingestion import read_csv,check_timestamp, check_source_ip, check_outcome
 import unittest
 
 class TestOutPut(unittest.TestCase):
@@ -14,6 +14,20 @@ class TestOutPut(unittest.TestCase):
         self.assertFalse(check_timestamp({"timestamp":"2026-02-30T10:00:00Z"}))
         self.assertFalse(check_timestamp({"timestamp":"2026-2-20T10:00:00Z"}))
         self.assertFalse(check_timestamp({}))
+
+
+    def test_outcome(self):
+        self.assertTrue(check_outcome({"outcome":"success"}))
+        self.assertFalse(check_outcome({"outcome":"Success"}))
+        self.assertFalse(check_outcome({"":""}))
+        self.assertFalse(check_outcome({"outcome":""}))
+        self.assertTrue(check_outcome({"outcome":"failure"}))
+        self.assertFalse(check_outcome({"outcome":"Failure"}))
+        self.assertFalse(check_outcome({"outcome": "   "}))
+        self.assertFalse(check_outcome({"outcome":"pending"}))
+        self.assertFalse(check_outcome({"outcome":" success"}))
+
+
 
     def test_read_another_csv_output(self):
         good_rows, bad_rows = read_csv("examples/auth_timestamp_mixed.csv")
@@ -46,3 +60,12 @@ class TestOutPut(unittest.TestCase):
             "line_number": 3,
             "reason": "Source IP is invalid or missing"
         }])
+
+    def test_read_outcome(self):
+        good_rows, bad_rows = read_csv("examples/auth_outcome_mixed.csv")
+        accepted_usernames = [row["username"] for row in good_rows]
+        self.assertEqual(accepted_usernames,["alice", "carol"])
+        self.assertEqual(bad_rows,[{
+                    "line_number": 3,
+                    "reason": "Outcome is invalid or missing"
+                }])
