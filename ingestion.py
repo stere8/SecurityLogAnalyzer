@@ -26,6 +26,8 @@ def read_csv(path):
                 bad_data.append({"line_number" : line, "reason": "Timestamp is blank or missing or errored"})
             elif not check_source_ip(data):
                 bad_data.append({"line_number" : line, "reason": "Source IP is invalid or missing"})
+            elif not check_outcome(data):
+                bad_data.append({"line_number" : line, "reason": "Outcome is invalid or missing"})
             else:
                 good_data.append(data)
 
@@ -65,6 +67,12 @@ def check_source_ip(input):
     else:
         return False
 
+def check_outcome(input):
+    outcome = input.get("outcome")
+    if outcome is not None and outcome.strip() != "":
+        if outcome == "success" or outcome == "failure":
+            return True
+    return False
 
 
 if __name__ == "__main__":
