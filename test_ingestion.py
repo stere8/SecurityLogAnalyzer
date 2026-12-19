@@ -61,6 +61,8 @@ class TestOutPut(unittest.TestCase):
             "reason": "Source IP is invalid or missing"
         }])
 
+
+
     def test_read_outcome(self):
         good_rows, bad_rows = read_csv("examples/auth_outcome_mixed.csv")
         accepted_usernames = [row["username"] for row in good_rows]
@@ -69,3 +71,17 @@ class TestOutPut(unittest.TestCase):
                     "line_number": 3,
                     "reason": "Outcome is invalid or missing"
                 }])
+
+
+    def test_read_csv_rejects_extra_fields(self):
+            good_rows, bad_rows = read_csv("examples/auth_test_additional_data.csv")
+            accepted_usernames = [row["username"] for row in good_rows]
+            self.assertEqual(accepted_usernames,["alice", "carol"])
+            self.assertEqual(bad_rows,[{
+                        "line_number": 3,
+                        "reason": "This line contains additional data"
+                    },
+                    {
+                        "line_number": 5,
+                        "reason": "This line contains additional data"
+                    },                  ])

@@ -20,7 +20,9 @@ def read_csv(path):
                 raise ValueError(f"Missing header(s) {missing}")
 
         for line ,data in enumerate(reader,start=2):
-            if not check_username(data):
+            if not check_no_additional_data(data):
+                bad_data.append({"line_number" : line, "reason": "This line contains additional data"})
+            elif not check_username(data):
                 bad_data.append({"line_number" : line, "reason": "Username is blank or missing"})
             elif not check_timestamp(data):
                 bad_data.append({"line_number" : line, "reason": "Timestamp is blank or missing or errored"})
@@ -71,6 +73,12 @@ def check_outcome(input):
     outcome = input.get("outcome")
     if outcome is not None and outcome.strip() != "":
         if outcome == "success" or outcome == "failure":
+            return True
+    return False
+
+def check_no_additional_data(input):
+    additional_data = input.get(None)
+    if additional_data is None:
             return True
     return False
 
