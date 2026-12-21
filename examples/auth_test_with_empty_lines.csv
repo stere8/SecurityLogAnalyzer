@@ -1,0 +1,6 @@
+timestamp,source_ip,username,outcome
+2026-12-21T08:15:00Z,192.0.2.41,ines,success
+
+
+2026-12-21T08:15:03Z,198.51.100.27,kwame,failure,unexpected
+2026-12-21T08:15:06Z,203.0.113.82,yuki,failure
