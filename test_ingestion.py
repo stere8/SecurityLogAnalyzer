@@ -85,3 +85,12 @@ class TestOutPut(unittest.TestCase):
                         "line_number": 5,
                         "reason": "This line contains additional data"
                     },                  ])
+
+    def test_with_empty_lines(self):
+            good_rows, bad_rows = read_csv("examples/auth_test_with_empty_lines.csv")
+            accepted_usernames = [row["username"] for row in good_rows]
+            self.assertEqual(accepted_usernames,["ines", "yuki"])
+            self.assertEqual(bad_rows,[{
+                        "line_number": 5,
+                        "reason": "This line contains additional data"
+                    },                  ])

@@ -19,17 +19,17 @@ def read_csv(path):
             if len(missing)>0:
                 raise ValueError(f"Missing header(s) {missing}")
 
-        for line ,data in enumerate(reader,start=2):
+        for data in reader:
             if not check_no_additional_data(data):
-                bad_data.append({"line_number" : line, "reason": "This line contains additional data"})
+                bad_data.append({"line_number" : reader.line_num, "reason": "This line contains additional data"})
             elif not check_username(data):
-                bad_data.append({"line_number" : line, "reason": "Username is blank or missing"})
+                bad_data.append({"line_number" : reader.line_num, "reason": "Username is blank or missing"})
             elif not check_timestamp(data):
-                bad_data.append({"line_number" : line, "reason": "Timestamp is blank or missing or errored"})
+                bad_data.append({"line_number" : reader.line_num, "reason": "Timestamp is blank or missing or errored"})
             elif not check_source_ip(data):
-                bad_data.append({"line_number" : line, "reason": "Source IP is invalid or missing"})
+                bad_data.append({"line_number" : reader.line_num, "reason": "Source IP is invalid or missing"})
             elif not check_outcome(data):
-                bad_data.append({"line_number" : line, "reason": "Outcome is invalid or missing"})
+                bad_data.append({"line_number" : reader.line_num, "reason": "Outcome is invalid or missing"})
             else:
                 good_data.append(data)
 
