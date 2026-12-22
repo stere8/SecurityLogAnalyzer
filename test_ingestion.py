@@ -39,7 +39,7 @@ class TestOutPut(unittest.TestCase):
                                      "outcome":"failure"},{"timestamp":"2026-02-20T10:00:02Z","source_ip":"192.168.1.10","username":"carol","outcome":"success"}])
         self.assertEqual(bad_rows,[{
     "line_number": 3,
-    "reason": "Timestamp is blank or missing or errored"
+    "reason": "Timestamp is blank or errored"
 }])
 
     def test_ip_adress(self):
@@ -58,7 +58,7 @@ class TestOutPut(unittest.TestCase):
         self.assertEqual(accepted_usernames,["alice", "carol"])
         self.assertEqual(bad_rows,[{
             "line_number": 3,
-            "reason": "Source IP is invalid or missing"
+            "reason": "Source IP is invalid or blank"
         }])
 
 
@@ -69,7 +69,7 @@ class TestOutPut(unittest.TestCase):
         self.assertEqual(accepted_usernames,["alice", "carol"])
         self.assertEqual(bad_rows,[{
                     "line_number": 3,
-                    "reason": "Outcome is invalid or missing"
+                    "reason": "Outcome is invalid or blank"
                 }])
 
 
@@ -93,4 +93,13 @@ class TestOutPut(unittest.TestCase):
             self.assertEqual(bad_rows,[{
                         "line_number": 5,
                         "reason": "This line contains additional data"
+                    },                  ])
+
+    def test_short_record(self):
+            good_rows, bad_rows = read_csv("examples/auth_short_record.csv")
+            accepted_usernames = [row["username"] for row in good_rows]
+            self.assertEqual(accepted_usernames,["alice", "carol"])
+            self.assertEqual(bad_rows,[{
+                        "line_number": 3,
+                        "reason": "Missing Fields : ['outcome']"
                     },                  ])
