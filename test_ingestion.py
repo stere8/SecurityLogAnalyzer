@@ -103,3 +103,20 @@ class TestOutPut(unittest.TestCase):
                         "line_number": 3,
                         "reason": "Missing Fields : ['outcome']"
                     },                  ])
+
+
+    def test_missing_and_empty_fields(self):
+        good_rows, bad_rows = read_csv("examples/auth_missing_and_empty_fields.csv")
+        accepted_usernames = [row["username"] for row in good_rows]
+
+        self.assertEqual(accepted_usernames, ["alice", "carol"])
+        self.assertEqual(
+            bad_rows,
+            [
+                {
+                    "line_number": 3,
+                    "reason": "Missing Fields : ['username', 'outcome']",
+                },
+                {"line_number": 4, "reason": "Outcome is invalid or blank"},
+            ],
+        )
