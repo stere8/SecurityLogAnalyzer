@@ -127,3 +127,57 @@ class TestOutPut(unittest.TestCase):
                 {"line_number": 4, "reason": "Outcome is invalid or blank"},
             ],
         )
+
+    def test_chronological(self):
+        good_rows, bad_rows = read_csv("examples/auth_chronological.csv")
+        self.assertEqual(
+            bad_rows,
+            [
+                {
+                    "line_number": 3,
+                    "reason": "Missing Fields : ['username', 'outcome']",
+                },
+                {"line_number": 4, "reason": "Outcome is invalid or blank"},
+            ],
+        )
+        self.assertEqual(
+            good_rows,
+            [
+                {
+                    "timestamp": "2026-02-20T01:00:00Z",
+                    "source_ip": "192.168.1.30",
+                    "username": "boby",
+                    "outcome": "failure",
+                },
+                {
+                    "timestamp": "2026-02-20T10:00:00Z",
+                    "source_ip": "192.168.1.10",
+                    "username": "anna",
+                    "outcome": "failure",
+                },
+                {
+                    "timestamp": "2026-02-20T10:00:00Z",
+                    "source_ip": "192.168.1.50",
+                    "username": "alice",
+                    "outcome": "failure",
+                },
+                {
+                    "timestamp": "2026-02-20T10:00:03Z",
+                    "source_ip": "192.168.1.10",
+                    "username": "carol",
+                    "outcome": "success",
+                },
+                {
+                    "timestamp": "2026-02-20T10:30:00Z",
+                    "source_ip": "192.168.1.20",
+                    "username": "alicia",
+                    "outcome": "failure",
+                },
+                {
+                    "timestamp": "2026-02-20T11:00:00Z",
+                    "source_ip": "192.168.1.10",
+                    "username": "karl",
+                    "outcome": "success",
+                },
+            ],
+        )
