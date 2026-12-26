@@ -63,7 +63,9 @@ def read_csv(path):
             else:
                 good_data.append(data)
 
-        return good_data, bad_data
+    good_data.sort(key=lambda datum: datum["timestamp"])
+
+    return good_data, bad_data
 
 
 def check_for_missing_fields(row):
